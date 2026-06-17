@@ -1,0 +1,14 @@
+services:
+  gobang:
+    build:
+      context: ..
+      dockerfile: nas-deploy/Dockerfile
+    image: gobang-nas:latest
+    container_name: gobang-nas
+    restart: unless-stopped
+    ports:
+      # 修改这里可改映射端口（冒号前为 NAS 外部访问端口）
+      - "3080:80"
+    volumes:
+      # 可选：持久化配置（将来扩展用）
+      - ./data:/data
