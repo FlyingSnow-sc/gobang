@@ -1,6 +1,9 @@
 {
   "name": "gobang-v3",
   "version": "3.0.0-beta.1",
+  "description": "Gobang v3 - 五子棋桌面应用",
+  "main": "server.js",
+  "bin": "server.js",
   "private": true,
   "dependencies": {
     "@reduxjs/toolkit": "^1.9.5",
@@ -19,8 +22,24 @@
   "scripts": {
     "start": "react-app-rewired start",
     "build": "react-app-rewired build",
+    "build:web": "CI=false react-app-rewired build",
+    "start:app": "node server.js",
+    "pkg:linux": "pkg . --targets node18-linux-x64 --output dist/gobang-linux-x64/gobang",
+    "pkg:win": "pkg . --targets node18-win-x64 --output dist/gobang-win-x64/gobang.exe",
+    "pkg:macos": "pkg . --targets node18-macos-x64 --output dist/gobang-macos-x64/gobang",
+    "pkg:all": "npm run pkg:linux && npm run pkg:win && npm run pkg:macos",
     "test": "react-app-rewired test",
     "eject": "react-app-rewired eject"
+  },
+  "pkg": {
+    "assets": [
+      "build/**/*"
+    ],
+    "targets": [
+      "node18-linux-x64",
+      "node18-win-x64",
+      "node18-macos-x64"
+    ]
   },
   "eslintConfig": {
     "extends": [
@@ -41,7 +60,9 @@
     ]
   },
   "devDependencies": {
+    "pkg": "^5.8.1",
     "react-app-rewired": "^2.2.1",
+    "serve-handler": "^6.1.7",
     "worker-loader": "^3.0.8"
   }
 }
